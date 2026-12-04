@@ -160,6 +160,15 @@ footer .footer-disclaimer{background:#f8fafc;color:#172554;border:1px solid #d4a
 .whatsapp-float{border:2px solid #f6e7a1}
 @media(max-width:650px){.hero{padding:34px 16px}}
 
+
+/* Consolidated partner names in one box; Moneycontrol stays separate */
+.partner-name-box{max-width:1000px;margin:18px auto 22px;padding:24px;background:linear-gradient(145deg,#0c2c7a,#06194b);border:1px solid #d4af37;border-radius:20px;text-align:center}
+.partner-name-box h3{color:#f6e7a1;font-size:22px;margin-bottom:16px}
+.partner-name-list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.partner-name-pill{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border:1px solid #d4af37;border-radius:999px;background:linear-gradient(135deg,#f6e7a1,#d4af37);color:#06143b;text-decoration:none;font-weight:bold;line-height:1.35;text-align:center;box-shadow:0 3px 10px #0003}
+.partner-name-pill:hover{background:linear-gradient(135deg,#fff0ad,#c69b22);transform:translateY(-2px)}
+.moneycontrol-card{max-width:360px;margin:0 auto}
+
 </style>
 </head>
 
@@ -233,38 +242,26 @@ footer .footer-disclaimer{background:#f8fafc;color:#172554;border:1px solid #d4a
 <section class="section" id="partners">
 <h2 class="section-title">Our Finance Partner Companies</h2>
 <p class="section-desc">हमारे Finance Partners एवं Platforms</p>
-<div class="grid">
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/dhanmudra.svg" alt="Dhanmudra CAPITAL ADVISOR brand mark" loading="lazy"><h3>Dhanmudra Capital Advisor</h3><p>Loan Registration</p><a class="btn btn-yellow" target="_blank" rel="noopener" href="https://dhanmudracapitaladvisor.com/register?ref=DM9P4PC">Register Now</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/aditya-birla.svg" alt="ADITYA BIRLA CAPITAL brand mark" loading="lazy"><h3>Aditya Birla Capital</h3><p>Finance Services</p><a class="btn btn-yellow" target="_blank" rel="noopener" href="https://adityabirla-platform.finbox.in/signin-mobile">Apply Now</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/moneycontrol-pay.svg" alt="moneycontrol PAY brand mark" loading="lazy"><h3>Moneycontrol Pay</h3><p>Financial Services</p><a class="btn btn-yellow" target="_blank" rel="noopener" href="https://www.moneycontrolpay.com/?utm_source=KMS&utm_campaign=AM_M_Solu_13">Visit Platform</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/incred.svg" alt="InCred FINANCE brand mark" loading="lazy"><h3>InCred</h3><p>Loan Services</p><a class="btn btn-yellow" target="_blank" rel="noopener" href="https://pl.incred.com/open-market-sales/registration">Register Now</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/finbox.svg" alt="FINBOX BUSINESS LOAN brand mark" loading="lazy"><h3>FinBox Business Loan</h3><p>Business Finance</p><a class="btn btn-yellow" target="_blank" rel="noopener" href="https://creditlink.finbox.in/?partnerCode=DI_ZJXNSA&amp;agentCode=9450729590&amp;productType=business_loan">Apply Now</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/piramal.svg" alt="PIRAMAL FINANCE brand mark" loading="lazy"><h3>Piramal Finance</h3><p>Loan & Finance Services</p><a class="btn btn-blue" href="#inquiry">Customer Inquiry</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/chola.svg" alt="CHOLA FINANCE brand mark" loading="lazy"><h3>Chola Finance</h3><p>Finance Services</p><a class="btn btn-blue" href="#inquiry">Customer Inquiry</a></div>
-
-
-
-
-
-
-
-
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/kifs.svg" alt="KIFS HOUSING FINANCE brand mark" loading="lazy"><h3>KIFS Housing Finance</h3><p>Housing Finance</p><a class="btn btn-blue" href="#inquiry">Customer Inquiry</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/pnb-roshni.svg" alt="PNB ROSHNI brand mark" loading="lazy"><h3>PNB Roshni</h3><p>Finance Services</p><a class="btn btn-blue" href="#inquiry">Customer Inquiry</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/utkarsh.svg" alt="UTKARSH SMALL FINANCE BANK brand mark" loading="lazy"><h3>Utkarsh Small Finance Bank</h3><p>Banking & Finance Services</p><a class="btn btn-blue" href="#inquiry">Customer Inquiry</a></div>
-
-<div class="card partner-card"><img class="partner-logo-img" src="assets/logos/aadhar.svg" alt="AADHAR HOUSING FINANCE brand mark" loading="lazy"><h3>Aadhar Housing Finance</h3><p>Housing Finance</p><a class="btn btn-blue" href="#inquiry">Customer Inquiry</a></div>
-
+<div class="card partner-name-box">
+<h3>Our Finance Partners</h3>
+<div class="partner-name-list">
+<a class="partner-name-pill" href="https://dhanmudracapitaladvisor.com/register?ref=DM9P4PC" target="_blank" rel="noopener">Dhanmudra Capital Advisor</a>
+<a class="partner-name-pill" href="https://adityabirla-platform.finbox.in/signin-mobile" target="_blank" rel="noopener">Aditya Birla Capital</a>
+<a class="partner-name-pill" href="https://pl.incred.com/open-market-sales/registration" target="_blank" rel="noopener">InCred</a>
+<a class="partner-name-pill" href="https://creditlink.finbox.in/?partnerCode=DI_ZJXNSA&amp;agentCode=9450729590&amp;productType=business_loan" target="_blank" rel="noopener">FinBox Business Loan</a>
+<a class="partner-name-pill" href="#inquiry">Piramal Finance</a>
+<a class="partner-name-pill" href="#inquiry">Chola Finance</a>
+<a class="partner-name-pill" href="#inquiry">KIFS Housing Finance</a>
+<a class="partner-name-pill" href="#inquiry">PNB Roshni</a>
+<a class="partner-name-pill" href="#inquiry">Utkarsh Small Finance Bank</a>
+<a class="partner-name-pill" href="#inquiry">Aadhar Housing Finance</a>
+</div>
+</div>
+<div class="card partner-card moneycontrol-card">
+<img class="partner-logo-img" src="assets/logos/moneycontrol-pay.svg" alt="moneycontrol PAY brand mark" loading="lazy">
+<h3>Moneycontrol Pay</h3>
+<p>Financial Services</p>
+<a class="btn btn-yellow" target="_blank" rel="noopener" href="https://www.moneycontrolpay.com/?utm_source=KMS&amp;utm_campaign=AM_M_Solu_13">Visit Platform</a>
 </div>
 <p class="section-desc" style="margin-top:20px">लोन की पात्रता, स्वीकृति और शर्तें संबंधित वित्तीय संस्था के नियमों पर निर्भर हैं।</p>
 </section>
