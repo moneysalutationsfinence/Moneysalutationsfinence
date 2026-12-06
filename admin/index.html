@@ -56,6 +56,7 @@ dialog::backdrop{background:#0007}
 <button data-section="agentsSection">Agent Management</button><button onclick="location.href='dsa-management.html'" style="background:#7c3aed">DSA Management</button>
  <button onclick="location.href='../member-photos.html'" style="background:#088395">Member Photo Management</button>
 <button data-section="partnersSection">NBFC Partner Links</button>
+<button data-section="paymentSection">Payment Settings</button>
 <button class="danger" id="logoutBtn">Logout</button>
 </div>
 
@@ -90,6 +91,20 @@ dialog::backdrop{background:#0007}
 <p id="agentCount" class="muted"></p>
 <p id="agentMsg" class="muted"></p>
 <div id="agentList"></div>
+</div>
+
+<div class="panel section" id="paymentSection">
+<h2>Payment Settings</h2>
+<p class="muted">यहाँ UPI ID और सहायता सेवाओं की फीस बदलें। Save करने पर वेबसाइट के भुगतान बटन अपडेट होंगे।</p>
+<form id="paymentSettingsForm">
+<label>Google Pay / UPI ID<input id="paymentUpi" required value="mohammedsuhel669-1@oksbi" placeholder="name@bank"></label>
+<label>Payee Name<input id="paymentPayee" required value="Money Solution Finance Services"></label>
+<label>Document Assistance Fee (₹)<input id="paymentFee199" type="number" min="1" max="100000" required value="199"></label>
+<label>Application Processing Assistance Fee (₹)<input id="paymentFee499" type="number" min="1" max="100000" required value="499"></label>
+<button type="submit">Payment Settings Save करें</button>
+</form>
+<p id="paymentSettingsMsg" class="muted"></p>
+<p class="muted">नोट: यह UPI intent payment link है। यह अपने-आप payment verify नहीं करता। ग्राहक के UPI ऐप/बैंक में भुगतान की पुष्टि अलग से करें।</p>
 </div>
 
 <div class="panel section" id="partnersSection">
@@ -192,7 +207,7 @@ auth.onAuthStateChanged(async user=>{
 if(user&&user.uid===ADMIN_UID){
 $("loginBox").style.display="none";
 $("dashboard").style.display="block";
-await Promise.all([loadInquiries(),loadAgents(),loadPartners()]);
+await Promise.all([loadInquiries(),loadAgents(),loadPartners(),loadPaymentSettings()]);
 }else{
 $("dashboard").style.display="none";
 $("loginBox").style.display="block";
@@ -202,6 +217,38 @@ $("loginMsg").textContent="यह Account Admin नहीं है।";
 }
 }
 });
+
+
+async function loadPaymentSettings(){
+ try{
+  const snap=await db.collection("siteSettings").doc("payment").get();
+  const d=snap.exists?snap.data():{};
+  $("paymentUpi").value=d.upiId||"mohammedsuhel669-1@oksbi";
+  $("paymentPayee").value=d.payeeName||"Money Solution Finance Services";
+  $("paymentFee199").value=d.fee199||199;
+  $("paymentFee499").value=d.fee499||499;
+  $("paymentSettingsMsg").textContent="Current payment settings loaded.";
+ }catch(e){$("paymentSettingsMsg").textContent="Settings load नहीं हुईं: "+e.message}
+}
+$("paymentSettingsForm").onsubmit=async e=>{
+ e.preventDefault();
+ const upi=$("paymentUpi").value.trim();
+ if(!/^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+$/.test(upi)){
+  $("paymentSettingsMsg").textContent="सही UPI ID लिखें, जैसे name@bank";return;
+ }
+ const fee199=Number($("paymentFee199").value),fee499=Number($("paymentFee499").value);
+ if(!Number.isInteger(fee199)||fee199<1||!Number.isInteger(fee499)||fee499<1){
+  $("paymentSettingsMsg").textContent="दोनों फीस सही राशि में भरें।";return;
+ }
+ $("paymentSettingsMsg").textContent="Saving...";
+ try{
+  await db.collection("siteSettings").doc("payment").set({
+   upiId:upi,payeeName:$("paymentPayee").value.trim(),
+   fee199,fee499,updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  $("paymentSettingsMsg").textContent="Payment settings सुरक्षित हो गईं।";
+ }catch(err){$("paymentSettingsMsg").textContent="Save नहीं हुआ: "+err.message}
+};
 
 $("logoutBtn").onclick=()=>auth.signOut();
 
