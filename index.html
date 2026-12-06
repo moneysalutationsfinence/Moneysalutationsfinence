@@ -473,19 +473,7 @@ main.container{background:transparent!important}
 <a class="whatsapp-float" href="https://wa.me/9450933936" aria-label="WhatsApp">💬</a>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
-/* Duplicate finance partner pills for seamless ticker movement */
-(function(){
- const list=document.querySelector('.partner-name-list');
- if(!list||list.dataset.tickerReady==='1')return;
- list.dataset.tickerReady='1';
- [...list.children].forEach(el=>{
-   const clone=el.cloneNode(true);
-   clone.setAttribute('aria-hidden','true');
-   clone.setAttribute('tabindex','-1');
-   clone.querySelectorAll('a').forEach(a=>a.setAttribute('tabindex','-1'));
-   list.appendChild(clone);
- });
-})();
+
 
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -626,6 +614,21 @@ submitBtn.disabled=false;
  revealTargets.forEach((el,i)=>{el.classList.add('ms-reveal');if(i%4===1)el.classList.add('ms-reveal-delay-1');if(i%4===2)el.classList.add('ms-reveal-delay-2');if(i%4===3)el.classList.add('ms-reveal-delay-3')});
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ms-visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.ms-reveal').forEach(el=>observer.observe(el));}else document.querySelectorAll('.ms-reveal').forEach(el=>el.classList.add('ms-visible'));
 })();
+
+/* Duplicate finance partner pills for seamless ticker movement */
+(function(){
+ const list=document.querySelector('.partner-name-list');
+ if(!list||list.dataset.tickerReady==='1')return;
+ list.dataset.tickerReady='1';
+ [...list.children].forEach(el=>{
+   const clone=el.cloneNode(true);
+   clone.setAttribute('aria-hidden','true');
+   clone.setAttribute('tabindex','-1');
+   clone.querySelectorAll('a').forEach(a=>a.setAttribute('tabindex','-1'));
+   list.appendChild(clone);
+ });
+})();
+
 </script>
 </body>
 </html>
