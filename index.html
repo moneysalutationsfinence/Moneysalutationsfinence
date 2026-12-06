@@ -486,11 +486,17 @@ input,select,textarea{accent-color:#f2c14e}
 </div>
 <div class="card partner-card moneycontrol-card">
 <div class="service-icon">🎁</div>
-<h3>Moneycontrol Pro Offers</h3>
-<p>Available offers देखें। कुछ offers के लिए Moneycontrol Pro subscription और अलग eligibility जरूरी हो सकती है।</p>
+<h3>Offers और हमारी सहायता सेवाएँ</h3>
+<p>Moneycontrol के उपलब्ध offers मुफ्त में देखें। Moneycontrol Pro subscription का भुगतान Moneycontrol को ही होगा।</p>
 <a class="btn btn-yellow" target="_blank" rel="noopener noreferrer" href="https://www.moneycontrol.com/pro-offers">🎁 Offers देखें (Free)</a>
-<a class="btn btn-white" target="_blank" rel="noopener noreferrer" href="https://www.moneycontrol.com/promos/pro.php/">💳 Official Pro Plans & Payment</a>
-<p class="partner-note">Subscription/payment सीधे Moneycontrol की official website पर होगा। Offer की उपलब्धता और शर्तें Moneycontrol तय करता है; हम offer या redemption की guarantee नहीं देते।</p>
+<a class="btn btn-white" target="_blank" rel="noopener noreferrer" href="https://www.moneycontrol.com/promos/pro.php/">Moneycontrol Pro Plans & Payment</a>
+<hr>
+<h3>Money Solution की वैकल्पिक सहायता सेवाएँ</h3>
+<p>Document Assistance — <strong>₹199</strong></p>
+<a class="btn btn-yellow" id="pay199" href="upi://pay?pa=mohammedsuhel669-1%40oksbi&amp;pn=Money%20Solution%20Finance%20Services&amp;am=199&amp;cu=INR&amp;tn=Document%20Assistance">Google Pay से ₹199 भुगतान करें</a>
+<p>Application Processing Assistance — <strong>₹499</strong></p>
+<a class="btn btn-yellow" id="pay499" href="upi://pay?pa=mohammedsuhel669-1%40oksbi&amp;pn=Money%20Solution%20Finance%20Services&amp;am=499&amp;cu=INR&amp;tn=Application%20Processing%20Assistance">Google Pay से ₹499 भुगतान करें</a>
+<p class="partner-note">भुगतान से पहले सेवा और शुल्क समझ लें। UPI ऐप में भुगतान की पुष्टि खुद करें और रसीद/संदर्भ नंबर सुरक्षित रखें। यह सहायता शुल्क है, लोन स्वीकृति या बैंक/NBFC की फीस की गारंटी नहीं।</p>
 </div>
 <p class="section-desc" style="margin-top:20px">लोन की पात्रता, स्वीकृति और शर्तें संबंधित वित्तीय संस्था के नियमों पर निर्भर हैं।</p>
 </section>
@@ -627,6 +633,25 @@ measurementId:"G-HX6NBT529M"
 
 if(!firebase.apps.length){firebase.initializeApp(firebaseConfig)}
 const db=firebase.firestore();
+
+
+// Payment links are initialized from the public settings document; safe defaults remain if it is unavailable.
+(async function loadPublicPaymentSettings(){
+ try{
+  const snap=await db.collection("siteSettings").doc("payment").get();
+  if(!snap.exists)return;
+  const cfg=snap.data()||{};
+  const upi=String(cfg.upiId||"").trim();
+  const payee=String(cfg.payeeName||"Money Solution Finance Services").trim();
+  if(!/^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+$/.test(upi))return;
+  const make=(amount,note)=>"upi://pay?pa="+encodeURIComponent(upi)+"&pn="+encodeURIComponent(payee)+"&am="+amount+"&cu=INR&tn="+encodeURIComponent(note);
+  const b199=document.getElementById("pay199"),b499=document.getElementById("pay499");
+  if(b199)b199.href=make(Number(cfg.fee199)||199,"Document Assistance");
+  if(b499)b499.href=make(Number(cfg.fee499)||499,"Application Processing Assistance");
+  if(b199)b199.textContent="Google Pay से ₹"+(Number(cfg.fee199)||199)+" भुगतान करें";
+  if(b499)b499.textContent="Google Pay से ₹"+(Number(cfg.fee499)||499)+" भुगतान करें";
+ }catch(e){console.warn("Payment settings unavailable",e)}
+})();
 
 function toggleMenu(){
 document.getElementById("menu").classList.toggle("show");
