@@ -216,6 +216,52 @@ main.container{background:transparent!important}
 @keyframes partnerTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.partner-name-list{animation:none!important;flex-wrap:wrap!important;width:auto!important;justify-content:center!important}}
 
+
+/* Full-site dark theme override */
+:root{color-scheme:dark;--dark-bg:#07111f;--dark-panel:#101e32;--dark-panel-2:#14243a;--dark-line:#2b405b;--dark-text:#edf4ff;--dark-muted:#b5c4d8;--dark-gold:#f2c14e;--dark-blue:#183d68}
+html,body{background:#07111f!important;background-image:linear-gradient(180deg,#07111f 0%,#0b1728 52%,#101f34 100%)!important;color:var(--dark-text)!important}
+body,main,.container{color:var(--dark-text)!important}
+header{background:linear-gradient(110deg,#050d19,#102744)!important;color:#f8fafc!important;border-bottom:1px solid #d2a83b!important}
+.logo,.logo small{color:#f8fafc!important}.logo small{color:#f2c14e!important}
+nav{background:#101e32!important;border:1px solid #344b68!important}
+nav a{background:transparent!important;color:#edf4ff!important;border-bottom-color:#2b405b!important}
+nav a:hover{background:#1b3554!important;color:#f2c14e!important}
+.section-title,.section h2,#faq h2{color:#f2c14e!important;text-shadow:none!important}
+.section-desc{color:#bdcbe0!important}
+.card,.poster-box,.partner-card,.partner-name-box,.login-card,.emi-calculator-card,.loan-product-card,.home-quick-links>a{background:linear-gradient(145deg,#14243a,#0d192a)!important;color:#edf4ff!important;border:1px solid #344b68!important;box-shadow:0 8px 24px #0006!important}
+.card h3,.partner-card h3,.partner-name-box h3,.home-quick-links b{color:#f2c14e!important}
+.card p,.partner-card p,.home-quick-links small,.partner-note{color:#c0cde0!important}
+.partner-name-pill{background:linear-gradient(135deg,#f2c14e,#c89a2c)!important;color:#101827!important;border:1px solid #ffe49a!important}
+.partner-name-pill:hover{background:#ffe49a!important;color:#07111f!important}
+.partner-logo-img{background:#fff!important}
+form,.inquiry-content form,.field input:not([type=checkbox]),.field select,.field textarea{background:#14243a!important;color:#f4f7fb!important;border-color:#425875!important}
+.field label{color:#edf4ff!important}
+.field input::placeholder,.field textarea::placeholder{color:#a9bad0!important}
+.inquiry-toggle{background:linear-gradient(110deg,#132f52,#1d4772)!important;color:#f2c14e!important;border:1px solid #c89a2c!important}
+#faq{background:#101e32!important;color:#edf4ff!important;border:1px solid #344b68!important}
+#faq details{background:#14243a!important;color:#edf4ff!important;border:1px solid #344b68!important}
+#faq summary{color:#f2c14e!important}#faq details p{color:#c0cde0!important}
+#faq a,footer a{color:#f2c14e!important}
+footer{background:linear-gradient(120deg,#050d19,#102744)!important;color:#edf4ff!important;border-top:2px solid #c89a2c!important}
+footer .footer-disclaimer{background:#14243a!important;color:#edf4ff!important;border:1px solid #344b68!important}
+footer .footer-disclaimer p,footer .footer-box li,footer .terms-content{color:#d5e0ef!important}
+footer details.footer-box summary,footer .footer-box h3,footer .terms-content h4{color:#f2c14e!important}
+.btn,.form-submit{background:linear-gradient(135deg,#f2c14e,#c89a2c)!important;color:#111827!important;border:1px solid #ffe49a!important}
+.btn-white,.btn-blue{background:linear-gradient(135deg,#1b4775,#153354)!important;color:#fff!important;border:1px solid #557ba5!important}
+.btn-green{background:linear-gradient(135deg,#167b61,#0d604b)!important;color:#fff!important;border:1px solid #36a887!important}
+.btn-yellow{background:linear-gradient(135deg,#f2c14e,#c89a2c)!important;color:#111827!important}
+.whatsapp-float{background:#128c55!important;color:#fff!important;border:2px solid #f2c14e!important}
+.hero.ahfl-inspired{background:linear-gradient(120deg,#101e32,#142b47 58%,#2a2430)!important;color:#edf4ff!important;border:1px solid #344b68!important}
+.hero.ahfl-inspired h1,.hero.ahfl-inspired h1 em{color:#f2c14e!important;text-shadow:none!important}
+.hero.ahfl-inspired .hero-lead,.hero-trust{color:#d2deed!important}
+.hero-visual{background:linear-gradient(145deg,#182b43,#263b56)!important;border-color:#425875!important}
+.hero-floating-card,.hero-mini-card{background:#101e32!important;border-color:#425875!important}
+.hero-floating-card strong,.hero-mini-card strong{color:#f2c14e!important}
+.hero-floating-card small,.hero-mini-card small{color:#c0cde0!important}
+.home-quick-links>a{color:#edf4ff!important}
+input,select,textarea{accent-color:#f2c14e}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
 </style>
 </head>
 
