@@ -300,6 +300,31 @@ input,select,textarea{accent-color:#f2c14e}
  border:1px solid #8bc6a5!important;
 }
 
+
+/* Animated text-only partner poster */
+.animated-partner-poster{position:relative;overflow:hidden;max-width:920px;margin:0 auto;padding:clamp(18px,4vw,34px);border-radius:20px;color:#f7fff9;background:linear-gradient(125deg,#073b2b,#08734c 52%,#0b3e31);border:2px solid #d9b85b;box-shadow:0 12px 32px #092b1e35;isolation:isolate}
+.animated-partner-poster:before{content:"";position:absolute;inset:-60%;z-index:-1;background:linear-gradient(115deg,transparent 42%,#ffffff20 50%,transparent 58%);transform:translateX(-65%);animation:posterShine 5s ease-in-out infinite}
+.animated-poster-top{text-align:center}
+.animated-poster-kicker{display:inline-block;padding:6px 13px;border:1px solid #f4d77d;border-radius:30px;color:#ffe89b;font-size:12px;font-weight:800;letter-spacing:2px;animation:posterPulse 2.8s ease-in-out infinite}
+.animated-poster-top h2{margin:15px 0 6px;color:#fff;font-size:clamp(23px,4vw,39px);font-weight:900;letter-spacing:1px;text-shadow:0 2px 14px #001c12}
+.animated-poster-top p{margin:0;color:#ffdf80;font-weight:800;letter-spacing:2px}
+.animated-poster-mid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px 0 16px;text-align:center}
+.animated-poster-mid span{color:#b9f1d0;font-size:13px;font-weight:900;letter-spacing:3px}
+.animated-poster-mid strong{color:#fff;font-size:clamp(18px,2.7vw,25px)}
+.partner-marquee{overflow:hidden;padding:15px 0;border-top:1px solid #ffffff50;border-bottom:1px solid #ffffff50;background:#001f1740}
+.partner-marquee-track{display:flex;align-items:center;gap:18px;width:max-content;animation:partnerMarquee 38s linear infinite}
+.partner-marquee:hover .partner-marquee-track{animation-play-state:paused}
+.partner-marquee-track span{white-space:nowrap;padding:10px 16px;border:1px solid #f3d77d;border-radius:9px;background:#fff;color:#104832;font-size:14px;font-weight:900;box-shadow:0 4px 12px #001b1230}
+.partner-marquee-track i{color:#ffdf80;font-style:normal}
+.animated-poster-bottom{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:18px}
+.animated-poster-bottom span{padding:8px 11px;border-radius:7px;background:#ffffff17;border:1px solid #ffffff50;color:#fff;font-size:12px;font-weight:800}
+.animated-poster-bottom span:last-child{background:#ffdf80;color:#173b2b;border-color:#ffdf80}
+@keyframes partnerMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes posterShine{0%,20%{transform:translateX(-65%)}65%,100%{transform:translateX(65%)}}
+@keyframes posterPulse{0%,100%{box-shadow:0 0 0 0 #ffe89b00}50%{box-shadow:0 0 16px 2px #ffe89b55}}
+@media(prefers-reduced-motion:reduce){.animated-partner-poster:before,.animated-poster-kicker,.partner-marquee-track{animation:none!important}.partner-marquee{overflow-x:auto}}
+@media(max-width:520px){.animated-poster-bottom span{font-size:10px;padding:7px 8px}.partner-marquee-track{gap:10px}.partner-marquee-track span{font-size:12px;padding:8px 11px}}
+
 </style>
 </head>
 
@@ -329,7 +354,12 @@ input,select,textarea{accent-color:#f2c14e}
 <section class="section container" id="poster" style="padding-top:22px;padding-bottom:8px">
 <h2 class="section-title">MONEY SOLUTION FINANCE SERVICES • DSA OFFICE</h2>
 <div class="poster-box">
-<img src="assets/Money%2520Solution%2520Finance%2520Loan%2520Services%2520Poster.png" alt="Money Solution Finance Services DSA Office Poster" style="display:block;width:100%;max-width:560px;max-height:620px;object-fit:contain;margin:0 auto">
+<div class="animated-partner-poster" role="region" aria-label="Money Solution Finance Services partner companies">
+  <div class="animated-poster-top"><span class="animated-poster-kicker">DSA PARTNER OFFICE • LUCKNOW</span><h2>MONEY SOLUTION FINANCE SERVICES</h2><p>LOAN • INSURANCE • BANKING SERVICES</p></div>
+  <div class="animated-poster-mid"><span>OUR FINANCE PARTNERS</span><strong>आपकी जरूरत, सही फाइनेंस समाधान</strong></div>
+  <div class="partner-marquee"><div class="partner-marquee-track"><span>Dhanmudra Capital Advisor</span><i>✦</i><span>Aditya Birla Capital</span><i>✦</i><span>InCred</span><i>✦</i><span>FinBox Business Loan</span><i>✦</i><span>Piramal Finance</span><i>✦</i><span>Chola Finance</span><i>✦</i><span>KIFS Housing Finance</span><i>✦</i><span>PNB Roshni</span><i>✦</i><span>Utkarsh Small Finance Bank</span><i>✦</i><span>Aadhar Housing Finance</span><i>✦</i><span>Dhanmudra Capital Advisor</span><i>✦</i><span>Aditya Birla Capital</span><i>✦</i><span>InCred</span><i>✦</i><span>FinBox Business Loan</span><i>✦</i><span>Piramal Finance</span><i>✦</i><span>Chola Finance</span><i>✦</i><span>KIFS Housing Finance</span><i>✦</i><span>PNB Roshni</span><i>✦</i><span>Utkarsh Small Finance Bank</span><i>✦</i><span>Aadhar Housing Finance</span><i>✦</i></div></div>
+  <div class="animated-poster-bottom"><span>PERSONAL LOAN</span><span>BUSINESS LOAN</span><span>HOME LOAN</span><span>LOAN AGAINST PROPERTY</span><span>CALL: 8881850249</span></div>
+</div>
 </div>
 </section>
 
