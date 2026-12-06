@@ -105,6 +105,19 @@ dialog::backdrop{background:#0007}
 </form>
 <p id="paymentSettingsMsg" class="muted"></p>
 <p class="muted">नोट: यह UPI intent payment link है। यह अपने-आप payment verify नहीं करता। ग्राहक के UPI ऐप/बैंक में भुगतान की पुष्टि अलग से करें।</p>
+<hr>
+<h3>Payment Voucher / Receipt बनाएं</h3>
+<form id="voucherForm">
+<label>Customer Name<input id="vCustomer" required placeholder="ग्राहक का नाम"></label>
+<label>Mobile Number<input id="vMobile" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल"></label>
+<label>Service<select id="vService"><option value="Document Assistance">Document Assistance</option><option value="Application Processing Assistance">Application Processing Assistance</option></select></label>
+<label>Amount (₹)<input id="vAmount" type="number" min="1" required></label>
+<label>UPI Transaction ID / UTR<input id="vUtr" required placeholder="Google Pay transaction ID / UTR"></label>
+<label>Payment Date<input id="vDate" type="date" required></label>
+<label style="display:flex;align-items:center;gap:8px"><input id="vVerified" type="checkbox" required style="width:auto"> मैंने बैंक/UPI ऐप में भुगतान प्राप्त होने की पुष्टि कर ली है।</label>
+<button type="submit">Voucher तैयार करें</button>
+</form>
+<div id="voucherOutput"></div>
 </div>
 
 <div class="panel section" id="partnersSection">
@@ -230,6 +243,30 @@ async function loadPaymentSettings(){
   $("paymentSettingsMsg").textContent="Current payment settings loaded.";
  }catch(e){$("paymentSettingsMsg").textContent="Settings load नहीं हुईं: "+e.message}
 }
+
+$("vService").onchange=()=>{
+ const amount=$("vService").value==="Document Assistance"?$("paymentFee199").value:$("paymentFee499").value;
+ $("vAmount").value=amount;
+};
+$("vAmount").value=$("paymentFee199").value||199;
+$("vDate").value=new Date().toISOString().slice(0,10);
+$("voucherForm").onsubmit=e=>{
+ e.preventDefault();
+ if(!$("vVerified").checked){$("voucherOutput").textContent="पहले भुगतान बैंक/UPI ऐप में verify करें।";return}
+ const voucher="MSFS-"+Date.now().toString().slice(-9);
+ const name=$("vCustomer").value.trim(),mobile=$("vMobile").value.trim();
+ const service=$("vService").value,amount=Number($("vAmount").value);
+ const utr=$("vUtr").value.trim(),date=$("vDate").value;
+ const safe=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ $("voucherOutput").innerHTML='<div id="printVoucher" style="background:#fff;border:2px solid #123b70;border-radius:12px;padding:20px;margin-top:16px;color:#172033"><h2 style="text-align:center">MONEY SOLUTION FINANCE SERVICES</h2><p style="text-align:center">PAYMENT RECEIPT / VOUCHER</p><hr><p><b>Voucher No:</b> '+safe(voucher)+'</p><p><b>Date:</b> '+safe(date)+'</p><p><b>Customer:</b> '+safe(name)+'</p><p><b>Mobile:</b> '+safe(mobile)+'</p><p><b>Service:</b> '+safe(service)+'</p><p><b>Amount Received:</b> ₹'+safe(amount)+'</p><p><b>UPI Transaction ID / UTR:</b> '+safe(utr)+'</p><p style="color:green"><b>Payment status: RECEIVED (manually verified)</b></p><hr><p>यह रसीद दर्ज की गई सेवा सहायता फीस के भुगतान के लिए है। यह लोन स्वीकृति या बैंक/NBFC भुगतान की गारंटी नहीं है।</p><p style="text-align:right;margin-top:35px">Authorized Signatory<br>Money Solution Finance Services</p></div><button type="button" onclick="printPaymentVoucher()">Print / Save PDF</button>';
+};
+window.printPaymentVoucher=()=>{
+ const box=document.getElementById("printVoucher");if(!box)return;
+ const w=window.open("","_blank");if(!w){alert("Print window blocked. Browser pop-ups allow करें.");return}
+ w.document.write('<html><head><title>Payment Voucher</title><style>body{font-family:Arial;padding:24px}#printVoucher{max-width:700px;margin:auto;border:2px solid #123b70;padding:24px}p{line-height:1.6}</style></head><body>'+box.outerHTML+'</body></html>');
+ w.document.close();w.focus();w.print();
+};
+
 $("paymentSettingsForm").onsubmit=async e=>{
  e.preventDefault();
  const upi=$("paymentUpi").value.trim();
