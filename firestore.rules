@@ -159,6 +159,18 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+
+    // Public payment details; only the authenticated site admin may change them.
+    match /siteSettings/payment {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.upiId is string
+        && request.resource.data.upiId.size() <= 100
+        && request.resource.data.payeeName is string
+        && request.resource.data.fee199 is number
+        && request.resource.data.fee499 is number;
+    }
+
     // Partner links
     match /partnerLinks/{id} {
       allow read: if true;
