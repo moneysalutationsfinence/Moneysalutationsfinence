@@ -186,6 +186,15 @@ a{color:var(--blue)}
       🪪 मेरा Agent ID Card देखें
     </a>
 
+    <div id="referralQuick" class="item" hidden>
+      <h3>🔗 आपका Referral Link</h3>
+      <p class="small">नए Agent को इस लिंक से Registration करवाएँ। Approval के बाद ₹300 Referral Commission मिलेगा।</p>
+      <input id="referralQuickLink" type="text" readonly aria-label="आपका Referral Link">
+      <button id="copyReferralQuickBtn" type="button" class="green-button">Referral Link Copy करें</button>
+      <button id="whatsappReferralBtn" type="button" style="background:#16834a">🟢 WhatsApp पर Share करें</button>
+      <p id="referralQuickMsg" class="small" role="status"></p>
+    </div>
+
     <div class="profile">
       <div class="profile-name" id="welcome">स्वागत है</div>
       <div class="profile-id" id="agentIdText">Agent ID: —</div>
@@ -413,7 +422,22 @@ function setupReferralLink(){
   const link=new URL('agent-register.html',window.location.href);
   link.searchParams.set('ref',current.uid);
   $('referralLink').value=link.href;
+  $('referralQuickLink').value=link.href;
+  $('referralQuick').hidden=false;
 }
+$('copyReferralQuickBtn').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('referralQuickLink').value);
+    $('referralQuickMsg').textContent='Referral Link Copy हो गया।';
+  }catch(e){
+    $('referralQuickMsg').textContent='Link को ऊपर से select करके Copy करें।';
+  }
+};
+$('whatsappReferralBtn').onclick=()=>{
+  const link=$('referralQuickLink').value;
+  const message='Money Solution Finance Services में Agent Registration करें। इस Referral Link से Registration करें: '+link;
+  window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
+};
 $('copyReferralBtn').onclick=async()=>{
   try{
     await navigator.clipboard.writeText($('referralLink').value);
