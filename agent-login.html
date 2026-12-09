@@ -444,8 +444,8 @@ async function loadReferralCommissions(){
       const item=document.createElement('div');item.className='item';
       const p=document.createElement('p');
       p.textContent='Commission: ₹'+Number(d.amount||d.commission||0).toLocaleString('en-IN')+
-        '\\nस्थिति: '+(d.status||d.paymentStatus||'Approved')+
-        '\\nReferred Agent: '+(d.referredAgentName||d.referredAgentUid||'-');
+        '\nस्थिति: '+(d.status||d.paymentStatus||'Approved')+
+        '\nReferred Agent: '+(d.referredAgentName||d.referredAgentUid||'-');
       item.appendChild(p);$('myCommissions').appendChild(item);
     });
   }catch(e){
