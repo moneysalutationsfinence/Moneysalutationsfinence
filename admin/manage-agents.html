@@ -212,11 +212,41 @@ async function changeAgent(id,status){
 if(!confirm("Agent का Status "+status+" करना चाहते हैं?"))return;
 
 try{
-await db.collection("agents").doc(id).update({
-status:status
+const agentRef=db.collection("agents").doc(id);
+await db.runTransaction(async tx=>{
+  const agentSnap=await tx.get(agentRef);
+  if(!agentSnap.exists)throw new Error("Agent रिकॉर्ड नहीं मिला।");
+  const data=agentSnap.data();
+  let referrerSnap=null,commissionSnap=null,commissionRef=null,referrerRef=null;
+
+  if(status==="approved" && data.status!=="approved" && data.referredBy && data.referredBy!==id){
+    referrerRef=db.collection("agents").doc(data.referredBy);
+    commissionRef=db.collection("commissions").doc("referral_"+id);
+    const reads=await Promise.all([tx.get(referrerRef),tx.get(commissionRef)]);
+    referrerSnap=reads[0];
+    commissionSnap=reads[1];
+  }
+
+  tx.update(agentRef,{status:status, ...(status==="approved"?{approvedAt:firebase.firestore.FieldValue.serverTimestamp()}:{})});
+
+  if(status==="approved" && data.status!=="approved" && referrerSnap && referrerSnap.exists &&
+     referrerSnap.data().status==="approved" && commissionSnap && !commissionSnap.exists){
+    const referrer=referrerSnap.data();
+    tx.set(commissionRef,{
+      agentUid:data.referredBy,
+      agentName:referrer.name||"",
+      amount:300,
+      status:"Approved",
+      commissionType:"referral_agent_signup",
+      referredAgentUid:id,
+      referredAgentName:data.name||"",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }
 });
-alert("Agent Status अपडेट हो गया।");
+alert("Agent Status अपडेट हो गया। यदि यह valid referral है, तो ₹300 कमीशन जोड़ दिया गया है।");
 await loadAgents();
+await loadCommissions();
 }catch(e){
 alert("Update Error: "+e.message);
 }
@@ -313,15 +343,17 @@ addText(card,"Commission: ₹"+safe(d.amount||d.commission));
 addText(card,"Payment Status: "+safe(d.status||d.paymentStatus));
 
 const b=document.createElement("button");
-b.textContent=(d.status==="Paid"||d.paymentStatus==="Paid")?"Mark Unpaid":"Mark Paid";
+const isPaid=String(d.status||d.paymentStatus||"").toLowerCase()==="paid";
+b.textContent=isPaid?"Paid":"Mark Paid";
 b.className="green";
+b.disabled=isPaid;
 
 b.onclick=async()=>{
-const next=(d.status==="Paid"||d.paymentStatus==="Paid")?"Unpaid":"Paid";
-
+if(!confirm("क्या ₹"+safe(d.amount||d.commission)+" कमीशन का भुगतान हो गया है?"))return;
 try{
 await db.collection("commissions").doc(doc.id).update({
-status:next
+status:"Paid",
+paidAt:firebase.firestore.FieldValue.serverTimestamp()
 });
 await loadCommissions();
 }catch(e){
