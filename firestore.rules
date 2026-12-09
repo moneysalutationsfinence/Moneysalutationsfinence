@@ -86,8 +86,17 @@ service cloud.firestore {
           "uid", "name", "fatherName", "address", "city",
           "district", "pin", "mobile", "whatsapp", "email",
           "status", "memberType", "createdAt",
-          "dsaUid", "dsaId", "agentId", "agentCode"
+          "dsaUid", "dsaId", "agentId", "agentCode", "referredBy"
         ])
+        && (
+          !('referredBy' in request.resource.data.keys())
+          || (
+            request.resource.data.referredBy is string
+            && request.resource.data.referredBy != agentId
+            && exists(/databases/$(database)/documents/agents/$(request.resource.data.referredBy))
+            && get(/databases/$(database)/documents/agents/$(request.resource.data.referredBy)).data.status == "approved"
+          )
+        )
         && (
           request.auth.uid == agentId
           ||
