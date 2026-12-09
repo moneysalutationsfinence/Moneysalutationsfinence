@@ -264,6 +264,21 @@ a{color:var(--blue)}
     <p class="small">कृपया Admin Office से संपर्क करें।</p>
   </section>
 
+  <section id="referralArea" class="panel" hidden>
+    <div class="section-title">
+      <h2>Referral Agent Commission</h2>
+      <p class="small">आपके Referral Link से नया Agent Registration करे और Admin Approval मिलने पर ₹300 कमीशन जुड़ेगा। Pending, Rejected या Duplicate Registration पर कमीशन नहीं मिलेगा।</p>
+    </div>
+    <h3>आपका Referral Link</h3>
+    <input id="referralLink" type="text" readonly>
+    <button id="copyReferralBtn" type="button" class="green-button">Referral Link Copy करें</button>
+    <p id="referralMsg" class="small" role="status"></p>
+    <h3>मेरी Referral कमाई</h3>
+    <div id="referralTotals" class="item">Loading...</div>
+    <div id="myCommissions"></div>
+    <button id="refreshCommissionBtn" type="button">Commission Refresh करें</button>
+  </section>
+
 </section>
 
 </main>
@@ -340,7 +355,8 @@ onAuthStateChanged(auth,async user=>{
     $('pendingBox').hidden=status!=='pending';
     $('rejectedBox').hidden=status!=='rejected';
 
-    if(status==='approved')loadLeads();
+    $('referralArea').hidden=status!=='approved';
+    if(status==='approved'){loadLeads();setupReferralLink();loadReferralCommissions();}
 
   }catch(e){
     $('statusText')?.textContent;
@@ -392,6 +408,51 @@ $('leadForm').addEventListener('submit',async e=>{
 });
 
 $('refreshBtn').onclick=loadLeads;
+
+function setupReferralLink(){
+  const link=new URL('agent-register.html',window.location.href);
+  link.searchParams.set('ref',current.uid);
+  $('referralLink').value=link.href;
+}
+$('copyReferralBtn').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('referralLink').value);
+    $('referralMsg').textContent='Referral Link Copy हो गया। इसे WhatsApp पर शेयर करें।';
+  }catch(e){
+    $('referralMsg').textContent='Link को ऊपर से Copy करें: '+e.message;
+  }
+};
+$('refreshCommissionBtn').onclick=loadReferralCommissions;
+
+async function loadReferralCommissions(){
+  if(!current)return;
+  $('myCommissions').textContent='Loading...';
+  $('referralTotals').textContent='Loading...';
+  try{
+    const q=query(collection(db,'commissions'),where('agentUid','==',current.uid));
+    const snap=await getDocs(q);
+    const rows=[];
+    snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+    rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    const total=rows.reduce((sum,x)=>sum+Number(x.amount||x.commission||0),0);
+    const paid=rows.filter(x=>String(x.status||x.paymentStatus||'').toLowerCase()==='paid')
+      .reduce((sum,x)=>sum+Number(x.amount||x.commission||0),0);
+    $('referralTotals').textContent='कुल कमीशन: ₹'+total.toLocaleString('en-IN')+' | Paid: ₹'+paid.toLocaleString('en-IN')+' | बाकी: ₹'+(total-paid).toLocaleString('en-IN');
+    $('myCommissions').innerHTML='';
+    if(!rows.length){$('myCommissions').textContent='अभी कोई Approved Referral Commission नहीं है।';return;}
+    rows.forEach(d=>{
+      const item=document.createElement('div');item.className='item';
+      const p=document.createElement('p');
+      p.textContent='Commission: ₹'+Number(d.amount||d.commission||0).toLocaleString('en-IN')+
+        '\\nस्थिति: '+(d.status||d.paymentStatus||'Approved')+
+        '\\nReferred Agent: '+(d.referredAgentName||d.referredAgentUid||'-');
+      item.appendChild(p);$('myCommissions').appendChild(item);
+    });
+  }catch(e){
+    $('myCommissions').textContent='Commission Error: '+e.message;
+    $('referralTotals').textContent='Commission लोड नहीं हो सका।';
+  }
+}
 
 async function loadLeads(){
   if(!current)return;
