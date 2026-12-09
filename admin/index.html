@@ -53,7 +53,7 @@ dialog::backdrop{background:#0007}
 <h1>Admin Dashboard</h1>
 <div class="tabs">
 <button data-section="inquirySection">Customer Inquiries</button>
-<button data-section="agentsSection">Agent Management</button><button onclick="location.href='dsa-management.html'" style="background:#7c3aed">DSA Management</button>
+<button data-section="agentsSection">Agent Management</button><button data-section="commissionsSection">Referral Commission</button><button onclick="location.href='dsa-management.html'" style="background:#7c3aed">DSA Management</button>
  <button onclick="location.href='../member-photos.html'" style="background:#088395">Member Photo Management</button>
 <button data-section="partnersSection">NBFC Partner Links</button>
 <button data-section="paymentSection">Payment Settings</button>
@@ -91,6 +91,14 @@ dialog::backdrop{background:#0007}
 <p id="agentCount" class="muted"></p>
 <p id="agentMsg" class="muted"></p>
 <div id="agentList"></div>
+</div>
+
+<div class="panel section" id="commissionsSection">
+<h2>Referral Agent Commission</h2>
+<p class="muted">हर नए Referral Agent की Registration Admin द्वारा Approve होने पर Referrer को ₹300 कमीशन मिलेगा। Pending या Rejected आवेदन पर कमीशन नहीं मिलेगा। भुगतान करने के बाद Paid करें।</p>
+<button class="secondary" id="refreshCommissions">Refresh Commission</button>
+<p id="commissionSummary" class="muted"></p>
+<div id="commissionList">Loading...</div>
 </div>
 
 <div class="panel section" id="paymentSection">
@@ -220,7 +228,7 @@ auth.onAuthStateChanged(async user=>{
 if(user&&user.uid===ADMIN_UID){
 $("loginBox").style.display="none";
 $("dashboard").style.display="block";
-await Promise.all([loadInquiries(),loadAgents(),loadPartners(),loadPaymentSettings()]);
+await Promise.all([loadInquiries(),loadAgents(),loadPartners(),loadPaymentSettings(),loadCommissions()]);
 }else{
 $("dashboard").style.display="none";
 $("loginBox").style.display="block";
@@ -298,6 +306,7 @@ $(b.dataset.section).classList.add("active");
 
 $("refreshBtn").onclick=loadInquiries;
 $("refreshAgents").onclick=loadAgents;
+$("refreshCommissions").onclick=loadCommissions;
 $("refreshPartners").onclick=loadPartners;
 $("search").oninput=renderInquiries;
 $("statusFilter").onchange=renderInquiries;
@@ -427,27 +436,55 @@ return /^[A-Z]{2}$/.test(p)?p:"MS";
 }
 
 async function issueAgentId(id,status){
-const agentRef=db.collection("agents").doc(id);
-const counterRef=db.collection("counters").doc("agentSerial");
-return db.runTransaction(async t=>{
-const a=await t.get(agentRef);
-if(!a.exists)throw Error("Agent Profile नहीं मिला");
-const data=a.data();
-if(status!=="approved"){
-t.update(agentRef,{status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-return null;
-}
-if(data.agentId){
-t.update(agentRef,{status:"approved",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-return data.agentId;
-}
-const c=await t.get(counterRef);
-const n=(c.exists?Number(c.data().lastNumber||0):0)+1;
-const agentId=makePrefix(data.name)+"-"+String(n).padStart(3,"0");
-t.set(counterRef,{lastNumber:n,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-t.update(agentRef,{agentId,status:"approved",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-return agentId;
-});
+ const agentRef=db.collection("agents").doc(id);
+ const counterRef=db.collection("counters").doc("agentSerial");
+ return db.runTransaction(async t=>{
+ const a=await t.get(agentRef);
+ if(!a.exists)throw Error("Agent Profile नहीं मिला");
+ const data=a.data();
+ if(status!=="approved"){
+ t.update(agentRef,{status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+ return null;
+ }
+
+ let referrerSnap=null,commissionSnap=null,commissionRef=null;
+ if(data.status!=="approved" && data.referredBy && data.referredBy!==id){
+   const referrerRef=db.collection("agents").doc(data.referredBy);
+   commissionRef=db.collection("commissions").doc("referral_"+id);
+   const reads=await Promise.all([t.get(referrerRef),t.get(commissionRef)]);
+   referrerSnap=reads[0];
+   commissionSnap=reads[1];
+ }
+ const awardReferral=()=>{
+   if(referrerSnap && referrerSnap.exists &&
+      referrerSnap.data().status==="approved" &&
+      commissionSnap && !commissionSnap.exists){
+     const referrer=referrerSnap.data();
+     t.set(commissionRef,{
+       agentUid:data.referredBy,
+       agentName:referrer.name||"",
+       amount:300,
+       status:"Approved",
+       commissionType:"referral_agent_signup",
+       referredAgentUid:id,
+       referredAgentName:data.name||"",
+       createdAt:firebase.firestore.FieldValue.serverTimestamp()
+     });
+   }
+ };
+ if(data.agentId){
+   t.update(agentRef,{status:"approved",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+   awardReferral();
+   return data.agentId;
+ }
+ const counter=await t.get(counterRef);
+ const n=(counter.exists?Number(counter.data().lastNumber||0):0)+1;
+ const agentId=makePrefix(data.name)+"-"+String(n).padStart(3,"0");
+ t.set(counterRef,{lastNumber:n,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+ t.update(agentRef,{agentId,status:"approved",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+ awardReferral();
+ return agentId;
+ });
 }
 
 function renderAgents(){
@@ -512,6 +549,42 @@ const aid=await issueAgentId(id,status);
 if(aid)alert("Agent Approved! ID: "+aid);
 await loadAgents();
 }catch(e){alert("Update नहीं हुआ: "+e.message);}
+}
+
+async function loadCommissions(){
+ $("commissionList").textContent="Commission लोड हो रहा है...";
+ try{
+   const snap=await db.collection("commissions").where("commissionType","==","referral_agent_signup").get();
+   const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+   rows.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+   const total=rows.reduce((sum,x)=>sum+Number(x.amount||0),0);
+   const paid=rows.filter(x=>String(x.status||"").toLowerCase()==="paid").reduce((sum,x)=>sum+Number(x.amount||0),0);
+   $("commissionSummary").textContent="कुल Approved: "+rows.length+" | कुल राशि: ₹"+total.toLocaleString("en-IN")+" | Paid: ₹"+paid.toLocaleString("en-IN")+" | बाकी: ₹"+(total-paid).toLocaleString("en-IN");
+   $("commissionList").innerHTML="";
+   if(!rows.length){$("commissionList").textContent="अभी कोई Referral Commission नहीं है।";return;}
+   rows.forEach(d=>{
+     const card=document.createElement("article");card.className="item";
+     const info=document.createElement("div");info.className="details";
+     [
+       ["Referral Agent",d.agentName],["Commission","₹"+Number(d.amount||0).toLocaleString("en-IN")],
+       ["नया Approved Agent",d.referredAgentName],["Agent UID",d.referredAgentUid],
+       ["Status",d.status||"Approved"],["Date",dateText(d.createdAt)]
+     ].forEach(([k,v])=>{const p=document.createElement("p");p.textContent=k+": "+(v||"-");info.append(p);});
+     card.append(info);
+     const paidAlready=String(d.status||"").toLowerCase()==="paid";
+     const btn=document.createElement("button");
+     btn.className="green";btn.textContent=paidAlready?"Paid":"Mark Paid";btn.disabled=paidAlready;
+     btn.onclick=async()=>{
+       if(!confirm("क्या ₹"+Number(d.amount||0)+" कमीशन का भुगतान हो गया है?"))return;
+       btn.disabled=true;
+       try{
+         await db.collection("commissions").doc(d.id).update({status:"Paid",paidAt:firebase.firestore.FieldValue.serverTimestamp()});
+         await loadCommissions();
+       }catch(e){btn.disabled=false;alert("Payment Status Update Error: "+e.message);}
+     };
+     card.append(btn);$("commissionList").append(card);
+   });
+ }catch(e){$("commissionList").textContent="Commission Error: "+e.message;}
 }
 
 function openAgentEdit(a){
