@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07152f"/><stop offset=".55" stop-color="#123b68"/><stop offset="1" stop-color="#07152f"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f7d989"/><stop offset=".5" stop-color="#fff1bd"/><stop offset="1" stop-color="#c99532"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9b1c31"/><stop offset="1" stop-color="#d33a48"/></linearGradient>
+ <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".12"/></pattern>
+</defs>
+<rect width="1200" height="620" rx="28" fill="url(#bg)"/><rect width="1200" height="620" rx="28" fill="url(#dots)"/>
+<rect x="20" y="20" width="1160" height="580" rx="22" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M0 470 Q320 390 620 485 T1200 455 V620 H0Z" fill="#061126" opacity=".72"/>
+<circle cx="1050" cy="145" r="105" fill="none" stroke="#f1cf7b" stroke-width="2" opacity=".2"/><circle cx="1050" cy="145" r="78" fill="none" stroke="#f1cf7b" stroke-width="2" opacity=".2"/>
+<text x="600" y="85" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="5" fill="#f4d78e">YOUR FINANCE • YOUR TRUST</text>
+<text x="600" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" font-weight="900" fill="#ffffff">MONEY SALUTATIONS</text>
+<text x="600" y="225" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="url(#gold)">FINANCE SERVICE</text>
+<rect x="355" y="250" width="490" height="54" rx="27" fill="url(#red)" stroke="#f5d88d" stroke-width="2"/>
+<text x="600" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#fff">DSA OFFICE • LUCKNOW</text>
+<text x="600" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff2d0">LOAN  •  INSURANCE  •  BANKING</text>
+<g font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">
+ <rect x="85" y="390" width="235" height="58" rx="14" fill="#ffffff" opacity=".12" stroke="#e9c979"/><text x="202" y="427">HOME LOAN</text>
+ <rect x="340" y="390" width="245" height="58" rx="14" fill="#ffffff" opacity=".12" stroke="#e9c979"/><text x="462" y="427">PERSONAL LOAN</text>
+ <rect x="605" y="390" width="245" height="58" rx="14" fill="#ffffff" opacity=".12" stroke="#e9c979"/><text x="727" y="427">BUSINESS LOAN</text>
+ <rect x="870" y="390" width="245" height="58" rx="14" fill="#ffffff" opacity=".12" stroke="#e9c979"/><text x="992" y="427">LOAN AGAINST PROPERTY</text>
+</g>
+<text x="600" y="510" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#f8dc96">CALL: 8881850249   |   WHATSAPP: 9450933936</text>
+<text x="600" y="552" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#ffffff">5th Floor, United Apartment, Ghasirimandi, Lucknow</text>
+<text x="600" y="584" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#d5e2f5">Loan eligibility, terms and final approval are subject to the concerned bank / NBFC.</text>
+</svg>
