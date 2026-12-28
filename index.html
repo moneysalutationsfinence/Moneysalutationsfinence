@@ -347,7 +347,61 @@ input,select,textarea{accent-color:#f2c14e}
 .service-details-content{padding:20px}
 @media(max-width:520px){.service-details>summary{font-size:16px;padding:15px}.service-details>summary span{font-size:10px;padding:7px}}
 
- .service-roadmap{margin:14px 0 20px;padding:16px;border:1px solid #d9e3ee;border-radius:16px;background:linear-gradient(135deg,#f7faff,#fff);box-shadow:0 5px 16px #17365d0b}.service-roadmap-title strong{display:block;color:#123a6b;font-size:17px}.service-roadmap-title span{display:block;color:#64748b;font-size:13px;line-height:1.6;margin-top:5px}.service-roadmap ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:13px;padding:0}.service-roadmap li{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#fff;border:1px solid #e4eaf1;border-radius:10px;color:#263b55;font-size:12px;font-weight:700}.service-roadmap li b{display:inline-grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#123a6b;color:#fff;font-size:11px}.service-roadmap li:nth-child(4n+1) b{background:#c62835}.service-roadmap li:nth-child(4n+2) b{background:#147a59}.service-roadmap li:nth-child(4n+3) b{background:#a36c12}@media(max-width:520px){.service-roadmap{padding:12px}.service-roadmap ol{grid-template-columns:repeat(2,minmax(0,1fr))}.service-roadmap li{font-size:11px;padding:8px 6px}}</style>
+ .service-roadmap{margin:14px 0 20px;padding:16px;border:1px solid #d9e3ee;border-radius:16px;background:linear-gradient(135deg,#f7faff,#fff);box-shadow:0 5px 16px #17365d0b}.service-roadmap-title strong{display:block;color:#123a6b;font-size:17px}.service-roadmap-title span{display:block;color:#64748b;font-size:13px;line-height:1.6;margin-top:5px}.service-roadmap ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:13px;padding:0}.service-roadmap li{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#fff;border:1px solid #e4eaf1;border-radius:10px;color:#263b55;font-size:12px;font-weight:700}.service-roadmap li b{display:inline-grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#123a6b;color:#fff;font-size:11px}.service-roadmap li:nth-child(4n+1) b{background:#c62835}.service-roadmap li:nth-child(4n+2) b{background:#147a59}.service-roadmap li:nth-child(4n+3) b{background:#a36c12}@media(max-width:520px){.service-roadmap{padding:12px}.service-roadmap ol{grid-template-columns:repeat(2,minmax(0,1fr))}.service-roadmap li{font-size:11px;padding:8px 6px}}
+/* ACCESSIBILITY + HIGH-CONTRAST FINAL SITE-WIDE COLOR FIX */
+:root{color-scheme:dark;--readable-text:#f4f7ff;--readable-muted:#d2deef;--bright-gold:#ffd76a;--bright-cyan:#8ee8ff;--bright-green:#8af0bd}
+body,main.container{color:var(--readable-text)!important}
+.section-title,.section h2,#faq h2{color:var(--bright-gold)!important;text-shadow:0 1px 8px #0008!important}
+.section-desc,.section p,.card p,.partner-card p,.partner-note,.emi-disclaimer{color:var(--readable-muted)!important}
+.card,.poster-box,.partner-card,.partner-name-box,.login-card,.emi-calculator-card,.service-details,.service-roadmap,.contact-buttons,.inquiry-content form{
+ background:linear-gradient(145deg,#14243a,#0b192b)!important;color:var(--readable-text)!important;border-color:#49617f!important
+}
+.card h1,.card h2,.card h3,.card h4,.partner-card h3,.partner-name-box h3,.service-details>summary,.service-roadmap-title strong{color:var(--bright-gold)!important}
+.card p,.card li,.card label,.card summary,.service-details-content,.service-details-content p,.service-details-content li{color:var(--readable-text)!important}
+.section a:not(.btn):not(.partner-name-pill),.card a:not(.btn):not(.partner-name-pill),#faq a{color:var(--bright-cyan)!important;text-decoration-thickness:1px}
+nav a{color:#f4f7ff!important}
+header .logo{color:#fff!important}header .logo small{color:var(--bright-gold)!important}
+.field label,.emi-field label{color:var(--bright-gold)!important}
+input,select,textarea{background:#f8fbff!important;color:#14243a!important;border:1px solid #9aacc2!important}
+input::placeholder,textarea::placeholder{color:#52647a!important;opacity:1!important}
+.field input:not([type=checkbox]),.field select,.field textarea{background:#f8fbff!important;color:#14243a!important}
+.emi-number-wrap{background:#f8fbff!important;color:#14243a!important;border:1px solid #9aacc2!important}
+.emi-number-wrap input{background:transparent!important;color:#14243a!important}
+.emi-range-labels{color:#d2deef!important}
+.emi-result{background:linear-gradient(145deg,#123a6b,#071a32)!important}
+.emi-result-label,.emi-result-row,.emi-bar-legend{color:#e8f2ff!important}
+.emi-main-value,.emi-result-row strong{color:#fff!important}
+.btn,.form-submit{font-weight:800!important;text-shadow:0 1px 1px #0002}
+.btn-yellow,.btn{color:#172033!important}
+.btn-white,.btn-blue,.btn-green,.login-card .btn,.partner-card .btn{color:#fff!important}
+.partner-name-pill{background:linear-gradient(135deg,#ffe58a,#e3b63e)!important;color:#172033!important;border-color:#fff0b3!important}
+.partner-name-pill:hover{color:#07111f!important}
+.partner-pill-logo,.partner-logo-img{background:#fff!important}
+.loan-product-overlay{background:rgba(255,255,255,.97)!important;color:#7f1020!important}
+.loan-product-overlay h3,.loan-product-overlay p,.loan-card-tags span{color:#7f1020!important}
+.loan-card-tags span{background:#ffe7e9!important}
+.service-roadmap{background:linear-gradient(135deg,#f7faff,#fff)!important;border-color:#cbd8e7!important}
+.service-roadmap-title strong{color:#123a6b!important}
+.service-roadmap-title span{color:#40536c!important}
+.service-roadmap li{background:#fff!important;color:#263b55!important;border-color:#d6e0ec!important}
+.service-roadmap li b{color:#fff!important}
+#director-intro{background:linear-gradient(145deg,#14243a,#0b192b)!important;border:1px solid #d4af37!important}
+#director-intro h3,#director-intro div{color:var(--bright-gold)!important}
+#director-intro div[style*="font-size:14px"]{color:#ff9da7!important}
+#director-intro p{color:var(--readable-muted)!important}
+#faq{background:#101e32!important;color:var(--readable-text)!important}
+#faq details{background:#14243a!important;border-color:#49617f!important}
+#faq summary{color:var(--bright-gold)!important}
+#faq details p{color:var(--readable-muted)!important}
+footer,footer p,footer li,footer .footer-box,footer .terms-content{color:var(--readable-text)!important}
+footer a{color:var(--bright-gold)!important}
+footer .footer-disclaimer{background:#14243a!important;color:var(--readable-text)!important}
+footer .footer-disclaimer p{color:var(--readable-muted)!important}
+.contact-buttons .btn{color:#fff!important}
+.contact-buttons .btn-yellow{color:#172033!important}
+@media(max-width:650px){.section-title{font-size:24px!important}.card{padding:17px!important}.section-desc{font-size:14px!important}}
+
+</style>
 </head>
 
 <body>
