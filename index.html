@@ -337,6 +337,16 @@ input,select,textarea{accent-color:#f2c14e}
 .loan-product-overlay h3{color:#8b0000!important}
 .loan-product-overlay p{color:#8b0000!important}
 .loan-card-tags span{background:#f8e2e4!important;color:#8b0000!important;border:1px solid #e8b7bc!important}
+
+/* Collapsible loan and insurance service panels */
+.service-details{background:#fff;border:1px solid #e4eaf1;border-radius:16px;box-shadow:0 6px 20px #14335b10;overflow:hidden}
+.service-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:18px 20px;background:linear-gradient(120deg,#123a6b,#c62835);color:#fff;font-size:19px;font-weight:800}
+.service-details>summary::-webkit-details-marker{display:none}
+.service-details>summary span{font-size:12px;font-weight:700;background:#ffffff20;border:1px solid #ffffff55;padding:8px 11px;border-radius:20px;white-space:nowrap}
+.service-details[open]>summary{border-bottom:1px solid #e4eaf1}
+.service-details-content{padding:20px}
+@media(max-width:520px){.service-details>summary{font-size:16px;padding:15px}.service-details>summary span{font-size:10px;padding:7px}}
+
 </style>
 </head>
 
@@ -547,6 +557,9 @@ input,select,textarea{accent-color:#f2c14e}
 </section>
 
 <section class="section container" id="loan-categories">
+<details class="service-details">
+<summary>💰 Loans | लोन सेवाएँ <span>खोलें / बंद करें ▾</span></summary>
+<div class="service-details-content">
 <h2 class="section-title">Loans | लोन सेवाएँ</h2>
 <p class="section-desc">अपनी जरूरत के अनुसार लोन विकल्प चुनें। पात्रता, ब्याज दर और स्वीकृति संबंधित बैंक/NBFC के नियमों पर निर्भर है।</p>
 <div class="grid">
@@ -557,9 +570,14 @@ input,select,textarea{accent-color:#f2c14e}
 <div class="card"><h3>Car Refinance</h3><p>मौजूदा कार लोन या वाहन पर पुनर्वित्त की संभावनाओं की जानकारी।</p><a class="btn" href="knowledge-center.html#car-refinance-guide">Car Refinance Guide</a></div>
 <div class="card"><h3>Used Car Loan</h3><p>पुरानी/सेकंड-हैंड कार खरीदने के लिए संभावित लोन विकल्प।</p><a class="btn" href="knowledge-center.html#used-car-loan-guide">Used Car Loan Guide</a></div>
 </div>
+</div>
+</details>
 </section>
 
 <section class="section container" id="insurance">
+<details class="service-details">
+<summary>🛡️ Insurance | बीमा सेवाएँ <span>खोलें / बंद करें ▾</span></summary>
+<div class="service-details-content">
 <h2 class="section-title">Insurance | बीमा सेवाएँ</h2>
 <p class="section-desc">बीमा विकल्पों की सामान्य जानकारी और पूछताछ सहायता। पॉलिसी की शर्तें, कवरेज और प्रीमियम बीमा कंपनी तय करती है।</p>
 <div class="grid">
@@ -567,6 +585,8 @@ input,select,textarea{accent-color:#f2c14e}
 <div class="card"><h3>Health Insurance</h3><p>स्वास्थ्य बीमा, अस्पताल खर्च और कवरेज विकल्पों की जानकारी।</p><a class="btn" href="#inquiry" onclick="selectService('Health Insurance')">Enquire Now</a></div>
 <div class="card"><h3>General Insurance</h3><p>मोटर, संपत्ति और अन्य सामान्य बीमा विकल्पों की जानकारी।</p><a class="btn" href="#inquiry" onclick="selectService('General Insurance')">Enquire Now</a></div>
 </div>
+</div>
+</details>
 </section>
 
 <section class="section container" id="about-us">
