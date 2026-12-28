@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07172d"/><stop offset=".55" stop-color="#123d68"/><stop offset="1" stop-color="#07563f"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe99a"/><stop offset="1" stop-color="#d6a52d"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1080" height="1350" fill="url(#bg)"/>
+<circle cx="920" cy="140" r="230" fill="#ffffff" opacity=".045"/><circle cx="120" cy="1200" r="260" fill="#ffffff" opacity=".04"/>
+<rect x="34" y="34" width="1012" height="1282" rx="34" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<text x="540" y="112" text-anchor="middle" fill="#ffe28a" font-family="Arial,sans-serif" font-size="32" font-weight="700" letter-spacing="4">MONEY SOLUTION</text>
+<text x="540" y="158" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="24" letter-spacing="3">FINANCE SERVICES • DSA OFFICE</text>
+<path d="M150 205H930" stroke="#e8c45e" stroke-width="3" opacity=".8"/>
+<text x="540" y="292" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="62" font-weight="800">BANKING &amp;</text>
+<text x="540" y="370" text-anchor="middle" fill="url(#gold)" font-family="Arial,sans-serif" font-size="68" font-weight="900">INSURANCE</text>
+<text x="540" y="425" text-anchor="middle" fill="#dcecff" font-family="Arial,sans-serif" font-size="30">बैंकिंग और बीमा सेवाओं की जानकारी</text>
+<g font-family="Arial,sans-serif">
+ <rect x="105" y="500" width="870" height="170" rx="24" fill="#ffffff" opacity=".10" stroke="#e8c45e" stroke-width="2"/>
+ <circle cx="205" cy="585" r="48" fill="#f4d36b"/><text x="205" y="604" text-anchor="middle" font-size="52" fill="#102a46">₹</text>
+ <text x="290" y="565" fill="#ffe28a" font-size="34" font-weight="800">BANKING SERVICES</text>
+ <text x="290" y="615" fill="#ffffff" font-size="27">बैंक खाते • कार्ड • डिजिटल बैंकिंग जानकारी</text>
+ <rect x="105" y="700" width="870" height="170" rx="24" fill="#ffffff" opacity=".10" stroke="#e8c45e" stroke-width="2"/>
+ <circle cx="205" cy="785" r="48" fill="#91e6bb"/><text x="205" y="805" text-anchor="middle" font-size="50" fill="#0b3d30">✓</text>
+ <text x="290" y="765" fill="#91e6bb" font-size="34" font-weight="800">INSURANCE SERVICES</text>
+ <text x="290" y="815" fill="#ffffff" font-size="27">Life • Health • Motor Insurance जानकारी</text>
+</g>
+<text x="540" y="950" text-anchor="middle" fill="#ffe28a" font-family="Arial,sans-serif" font-size="31" font-weight="700">सही जानकारी • पारदर्शी मार्गदर्शन</text>
+<text x="540" y="1010" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="25">अपनी जरूरत के अनुसार जानकारी के लिए संपर्क करें</text>
+<rect x="160" y="1070" width="760" height="90" rx="18" fill="url(#gold)"/>
+<text x="540" y="1128" text-anchor="middle" fill="#10243b" font-family="Arial,sans-serif" font-size="34" font-weight="900">CALL: 8881850249</text>
+<text x="540" y="1215" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" font-weight="700">WhatsApp: 9450933936</text>
+<text x="540" y="1265" text-anchor="middle" fill="#c9d9ec" font-family="Arial,sans-serif" font-size="19">अंतिम स्वीकृति, प्रीमियम, कवरेज और शर्तें संबंधित बैंक/बीमा कंपनी पर निर्भर हैं।</text>
+</svg>
